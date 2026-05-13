@@ -1,0 +1,1439 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Diễn Tập PCTT & UCTT 2026 — Viettel An Giang</title>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800;900&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --red: #EE0033;
+    --red-dark: #B30000;
+    --navy: #0A192F;
+    --navy-mid: #112240;
+    --white: #FFFFFF;
+    --orange: #FF9900;
+    --gray-light: #F5F5F5;
+    --gray-mid: #CCCCCC;
+    --gray-text: #4A4A4A;
+    --transition: 200ms ease-out;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Inter', sans-serif;
+    background: var(--white);
+    color: var(--navy);
+    overflow-x: hidden;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0;
+    background: rgba(10,25,47,0.97);
+    backdrop-filter: blur(10px);
+    padding: 0 40px;
+    height: 64px;
+    display: flex; align-items: center; justify-content: space-between;
+    z-index: 1000;
+    border-bottom: 1px solid rgba(238,0,51,0.3);
+  }
+  .nav-logo {
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 800;
+    font-size: 20px;
+    color: var(--white);
+    letter-spacing: 1px;
+  }
+  .nav-logo span { color: var(--red); }
+  .nav-links {
+    display: flex; gap: 32px; list-style: none;
+  }
+  .nav-links a {
+    font-size: 13px; font-weight: 500;
+    color: rgba(255,255,255,0.75);
+    text-decoration: none;
+    letter-spacing: 0.5px;
+    transition: color var(--transition);
+  }
+  .nav-links a:hover { color: var(--red); }
+  .nav-badge {
+    background: var(--red);
+    color: var(--white);
+    font-size: 11px; font-weight: 700;
+    padding: 4px 12px;
+    border-radius: 2px;
+    letter-spacing: 1px;
+  }
+
+  /* SECTIONS */
+  section { position: relative; }
+
+  /* ======================== HERO ======================== */
+  #hero {
+    min-height: 100vh;
+    background: var(--navy);
+    display: flex; align-items: center;
+    padding: 100px 80px 80px;
+    overflow: hidden;
+  }
+  .hero-bg {
+    position: absolute; inset: 0;
+    background:
+      radial-gradient(ellipse 60% 80% at 70% 50%, rgba(238,0,51,0.06) 0%, transparent 70%),
+      linear-gradient(135deg, #0A192F 0%, #112240 50%, #0d1f3a 100%);
+  }
+  .hero-grid-overlay {
+    position: absolute; inset: 0;
+    background-image:
+      linear-gradient(rgba(238,0,51,0.04) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(238,0,51,0.04) 1px, transparent 1px);
+    background-size: 60px 60px;
+  }
+  .hero-accent-line {
+    position: absolute; left: 0; top: 0; bottom: 0;
+    width: 4px;
+    background: linear-gradient(to bottom, transparent, var(--red), transparent);
+  }
+  .hero-content {
+    position: relative; z-index: 2;
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 80px; align-items: center;
+    max-width: 1280px; margin: 0 auto; width: 100%;
+  }
+  .hero-left {}
+  .hero-tag {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: rgba(238,0,51,0.12);
+    border: 1px solid rgba(238,0,51,0.3);
+    color: var(--red);
+    font-size: 11px; font-weight: 700;
+    padding: 6px 14px;
+    border-radius: 2px;
+    letter-spacing: 2px;
+    margin-bottom: 28px;
+  }
+  .hero-tag::before {
+    content: '';
+    width: 6px; height: 6px;
+    border-radius: 50%;
+    background: var(--red);
+    animation: pulse 2s infinite;
+  }
+  @keyframes pulse {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.4; transform: scale(1.4); }
+  }
+  .hero-heading {
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 900;
+    font-size: 52px;
+    line-height: 1.1;
+    color: var(--white);
+    margin-bottom: 20px;
+    letter-spacing: -1px;
+  }
+  .hero-heading .accent { color: var(--red); }
+  .hero-subheading {
+    font-size: 15px; font-weight: 500;
+    color: rgba(255,255,255,0.7);
+    margin-bottom: 16px;
+    line-height: 1.7;
+    border-left: 3px solid var(--red);
+    padding-left: 16px;
+  }
+  .hero-body {
+    font-size: 15px; color: rgba(255,255,255,0.55);
+    line-height: 1.8; margin-bottom: 40px;
+  }
+  .hero-ctas {
+    display: flex; gap: 16px; flex-wrap: wrap;
+  }
+  .btn-primary {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: var(--red);
+    color: var(--white);
+    font-family: 'Montserrat', sans-serif;
+    font-size: 13px; font-weight: 700;
+    padding: 14px 28px;
+    border-radius: 2px;
+    text-decoration: none;
+    letter-spacing: 1px;
+    transition: all var(--transition);
+    border: 2px solid var(--red);
+  }
+  .btn-primary:hover {
+    background: var(--red-dark);
+    border-color: var(--red-dark);
+    transform: translateY(-2px);
+  }
+  .btn-secondary {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: transparent;
+    color: var(--white);
+    font-family: 'Montserrat', sans-serif;
+    font-size: 13px; font-weight: 700;
+    padding: 14px 28px;
+    border-radius: 2px;
+    text-decoration: none;
+    letter-spacing: 1px;
+    transition: all var(--transition);
+    border: 2px solid rgba(255,255,255,0.3);
+  }
+  .btn-secondary:hover {
+    border-color: var(--white);
+    background: rgba(255,255,255,0.05);
+    transform: translateY(-2px);
+  }
+  .hero-right {
+    position: relative;
+  }
+  .hero-visual {
+    background: rgba(255,255,255,0.03);
+    border: 1px solid rgba(238,0,51,0.15);
+    border-radius: 4px;
+    padding: 32px;
+    position: relative;
+  }
+  .hero-visual::before {
+    content: '';
+    position: absolute;
+    top: -1px; left: 32px; right: 32px; height: 2px;
+    background: var(--red);
+  }
+  .hero-stats {
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 20px;
+  }
+  .hero-stat {
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(255,255,255,0.06);
+    border-radius: 4px;
+    padding: 20px;
+    text-align: center;
+  }
+  .hero-stat-num {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 36px; font-weight: 800;
+    color: var(--red);
+    display: block;
+    line-height: 1;
+    margin-bottom: 8px;
+  }
+  .hero-stat-label {
+    font-size: 12px; font-weight: 500;
+    color: rgba(255,255,255,0.5);
+    letter-spacing: 0.5px;
+    line-height: 1.5;
+  }
+  .hero-stat-wide {
+    grid-column: 1 / -1;
+    background: rgba(238,0,51,0.08);
+    border-color: rgba(238,0,51,0.2);
+  }
+  .hero-date-badge {
+    margin-top: 20px;
+    background: rgba(255,153,0,0.1);
+    border: 1px solid rgba(255,153,0,0.25);
+    border-radius: 4px;
+    padding: 14px 20px;
+    display: flex; align-items: center; gap: 12px;
+  }
+  .hero-date-icon {
+    width: 40px; height: 40px;
+    background: rgba(255,153,0,0.15);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 18px;
+  }
+  .hero-date-text { font-size: 12px; color: rgba(255,255,255,0.5); }
+  .hero-date-val { font-size: 14px; font-weight: 700; color: var(--orange); }
+
+  /* ======================== SECTION COMMONS ======================== */
+  .section-header {
+    text-align: center;
+    margin-bottom: 64px;
+  }
+  .section-eyebrow {
+    font-size: 11px; font-weight: 700;
+    color: var(--red);
+    letter-spacing: 3px;
+    margin-bottom: 12px;
+    display: block;
+  }
+  .section-title {
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 800;
+    font-size: 36px;
+    color: var(--navy);
+    letter-spacing: -0.5px;
+    line-height: 1.2;
+  }
+  .section-title .accent { color: var(--red); }
+  .section-desc {
+    margin-top: 16px;
+    font-size: 16px; color: var(--gray-text);
+    max-width: 600px; margin-left: auto; margin-right: auto;
+    line-height: 1.8;
+  }
+  .divider-red {
+    width: 60px; height: 4px;
+    background: var(--red);
+    margin: 20px auto 0;
+    border-radius: 2px;
+  }
+
+  /* ======================== SEC 2 — TÌNH HUỐNG ======================== */
+  #tinh-huong {
+    padding: 100px 80px;
+    background: var(--navy);
+    position: relative;
+    overflow: hidden;
+  }
+  #tinh-huong .section-title { color: var(--white); }
+  #tinh-huong .section-desc { color: rgba(255,255,255,0.55); }
+  .warning-cards {
+    display: grid; grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+    max-width: 1200px; margin: 0 auto;
+  }
+  .warning-card {
+    background: rgba(255,255,255,0.03);
+    border: 1px solid rgba(255,255,255,0.07);
+    border-radius: 4px;
+    padding: 40px 32px;
+    position: relative;
+    transition: all 300ms ease;
+    overflow: hidden;
+  }
+  .warning-card::after {
+    content: '';
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    height: 3px;
+    background: var(--red);
+    transform: scaleX(0);
+    transition: transform 300ms ease;
+    transform-origin: left;
+  }
+  .warning-card:hover { border-color: rgba(238,0,51,0.3); transform: translateY(-4px); }
+  .warning-card:hover::after { transform: scaleX(1); }
+  .wc-number {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 72px; font-weight: 900;
+    color: rgba(238,0,51,0.08);
+    position: absolute;
+    top: 16px; right: 20px;
+    line-height: 1;
+  }
+  .wc-icon {
+    width: 56px; height: 56px;
+    background: rgba(238,0,51,0.1);
+    border: 1px solid rgba(238,0,51,0.25);
+    border-radius: 4px;
+    display: flex; align-items: center; justify-content: center;
+    margin-bottom: 24px;
+    font-size: 26px;
+  }
+  .wc-title {
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 800;
+    font-size: 18px;
+    color: var(--white);
+    margin-bottom: 16px;
+    line-height: 1.3;
+  }
+  .wc-body {
+    font-size: 14px; color: rgba(255,255,255,0.55);
+    line-height: 1.8;
+  }
+  .wc-detail {
+    margin-top: 20px;
+    background: rgba(238,0,51,0.06);
+    border-left: 3px solid var(--red);
+    padding: 12px 16px;
+    border-radius: 0 4px 4px 0;
+    font-size: 13px;
+    color: rgba(255,255,255,0.7);
+    font-weight: 500;
+  }
+  .warning-footer {
+    text-align: center;
+    margin-top: 48px;
+    padding: 28px;
+    background: rgba(255,153,0,0.08);
+    border: 1px solid rgba(255,153,0,0.2);
+    border-radius: 4px;
+    max-width: 800px; margin-left: auto; margin-right: auto;
+  }
+  .warning-footer-icon { font-size: 24px; margin-bottom: 12px; }
+  .warning-footer-text {
+    font-size: 15px; color: rgba(255,255,255,0.7);
+    font-style: italic; line-height: 1.8;
+  }
+
+  /* ======================== SEC 3 — GIẢI PHÁP ======================== */
+  #giai-phap {
+    padding: 100px 80px;
+    background: var(--gray-light);
+  }
+  .solution-grid {
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 80px; align-items: center;
+    max-width: 1200px; margin: 0 auto;
+  }
+  .solution-visual {
+    position: relative;
+  }
+  .solution-before-after {
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 16px;
+  }
+  .ba-card {
+    border-radius: 4px;
+    padding: 24px;
+    text-align: center;
+  }
+  .ba-card.before {
+    background: #FFF3F3;
+    border: 1px solid rgba(238,0,51,0.2);
+  }
+  .ba-card.after {
+    background: #F0FFF4;
+    border: 1px solid rgba(0,180,80,0.2);
+  }
+  .ba-icon { font-size: 40px; margin-bottom: 12px; display: block; }
+  .ba-label {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 13px; font-weight: 700;
+    letter-spacing: 1px;
+    margin-bottom: 8px;
+  }
+  .ba-card.before .ba-label { color: var(--red); }
+  .ba-card.after .ba-label { color: #00B450; }
+  .ba-text {
+    font-size: 13px; color: var(--gray-text);
+    line-height: 1.6;
+  }
+  .ba-arrow {
+    position: absolute;
+    top: 50%; left: 50%; transform: translate(-50%, -50%);
+    width: 44px; height: 44px;
+    background: var(--navy);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    color: var(--white);
+    font-size: 20px;
+    z-index: 2;
+    font-weight: 700;
+  }
+  .solution-content {}
+  .solution-title {
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 800;
+    font-size: 28px;
+    color: var(--navy);
+    margin-bottom: 32px;
+    line-height: 1.3;
+  }
+  .solution-title .accent { color: var(--red); }
+  .solution-bullets {
+    list-style: none;
+    display: flex; flex-direction: column; gap: 16px;
+  }
+  .solution-bullets li {
+    display: flex; align-items: flex-start; gap: 16px;
+    padding: 16px 20px;
+    background: var(--white);
+    border-radius: 4px;
+    border-left: 4px solid var(--red);
+    font-size: 15px; color: var(--gray-text);
+    line-height: 1.6;
+    transition: all var(--transition);
+  }
+  .solution-bullets li:hover { transform: translateX(4px); }
+  .solution-bullets li span.bullet-icon {
+    font-size: 20px; flex-shrink: 0;
+    margin-top: 2px;
+  }
+
+  /* ======================== SEC 4 — PHƯƠNG ÁN ======================== */
+  #phuong-an {
+    padding: 100px 80px;
+    background: var(--white);
+  }
+  .plan-grid {
+    display: grid; grid-template-columns: repeat(2, 1fr);
+    gap: 24px;
+    max-width: 1000px; margin: 0 auto;
+  }
+  .plan-card {
+    background: var(--gray-light);
+    border: 1px solid var(--gray-mid);
+    border-radius: 4px;
+    padding: 32px;
+    transition: all 300ms ease;
+    position: relative;
+  }
+  .plan-card:hover {
+    border-color: var(--red);
+    transform: translateY(-4px);
+    box-shadow: 0 8px 30px rgba(238,0,51,0.08);
+  }
+  .plan-icon {
+    width: 52px; height: 52px;
+    background: var(--navy);
+    border-radius: 4px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 24px;
+    margin-bottom: 20px;
+    color: var(--white);
+  }
+  .plan-title {
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 700;
+    font-size: 17px;
+    color: var(--navy);
+    margin-bottom: 12px;
+  }
+  .plan-body { font-size: 14px; color: var(--gray-text); line-height: 1.8; }
+  .plan-tag {
+    display: inline-block;
+    margin-top: 16px;
+    background: rgba(238,0,51,0.08);
+    color: var(--red);
+    font-size: 11px; font-weight: 700;
+    padding: 4px 10px;
+    border-radius: 2px;
+    letter-spacing: 1px;
+  }
+
+  /* ======================== SEC 5 — LỰC LƯỢNG ======================== */
+  #luc-luong {
+    padding: 100px 80px;
+    background: var(--navy);
+    position: relative;
+    overflow: hidden;
+  }
+  #luc-luong::before {
+    content: '';
+    position: absolute; inset: 0;
+    background:
+      radial-gradient(circle at 20% 50%, rgba(238,0,51,0.05) 0%, transparent 50%),
+      radial-gradient(circle at 80% 50%, rgba(238,0,51,0.05) 0%, transparent 50%);
+  }
+  #luc-luong .section-title { color: var(--white); }
+  .unit-cards {
+    display: grid; grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+    max-width: 1100px; margin: 0 auto 48px;
+    position: relative; z-index: 1;
+  }
+  .unit-card {
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 4px;
+    padding: 28px;
+    text-align: center;
+    transition: all 300ms ease;
+  }
+  .unit-card:hover {
+    border-color: rgba(238,0,51,0.4);
+    background: rgba(238,0,51,0.05);
+    transform: translateY(-4px);
+  }
+  .unit-icon { font-size: 36px; margin-bottom: 16px; display: block; }
+  .unit-name {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 14px; font-weight: 700;
+    color: var(--white);
+    line-height: 1.5;
+  }
+  .unit-role { font-size: 12px; color: rgba(255,255,255,0.45); margin-top: 8px; }
+  .luc-luong-quote {
+    text-align: center;
+    max-width: 700px; margin: 0 auto;
+    position: relative; z-index: 1;
+  }
+  .quote-mark {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 80px; font-weight: 900;
+    color: rgba(238,0,51,0.2);
+    line-height: 0.5;
+    display: block; margin-bottom: 24px;
+  }
+  .quote-text {
+    font-size: 18px; font-style: italic;
+    color: rgba(255,255,255,0.8);
+    line-height: 1.8;
+  }
+  .quote-text .highlight { color: var(--red); font-style: normal; font-weight: 700; }
+
+  /* ======================== SEC 6 — SỐ LIỆU ======================== */
+  #so-lieu {
+    padding: 100px 80px;
+    background: var(--white);
+  }
+  .metrics-grid {
+    display: grid; grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+    max-width: 1000px; margin: 0 auto;
+  }
+  .metric-card {
+    background: var(--navy);
+    border-radius: 4px;
+    padding: 48px 32px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+    transition: all 300ms ease;
+  }
+  .metric-card:hover { transform: translateY(-6px); }
+  .metric-card::before {
+    content: '';
+    position: absolute; top: 0; left: 0; right: 0; height: 4px;
+    background: var(--red);
+  }
+  .metric-card-bg {
+    position: absolute; inset: 0;
+    background: radial-gradient(circle at 50% 100%, rgba(238,0,51,0.08) 0%, transparent 60%);
+  }
+  .metric-icon {
+    font-size: 36px;
+    display: block; margin-bottom: 20px;
+    position: relative; z-index: 1;
+  }
+  .metric-num {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 38px; font-weight: 900;
+    color: var(--red);
+    display: block;
+    position: relative; z-index: 1;
+    line-height: 1;
+    margin-bottom: 8px;
+  }
+  .metric-unit {
+    font-size: 14px; color: rgba(255,255,255,0.5);
+    display: block; margin-bottom: 12px;
+    position: relative; z-index: 1;
+  }
+  .metric-label {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 13px; font-weight: 700;
+    color: var(--white);
+    letter-spacing: 0.5px;
+    position: relative; z-index: 1;
+    line-height: 1.5;
+  }
+
+  /* ======================== SEC 7 — QUY TRÌNH ======================== */
+  #quy-trinh {
+    padding: 100px 80px;
+    background: var(--gray-light);
+  }
+  .timeline {
+    display: grid; grid-template-columns: repeat(5, 1fr);
+    gap: 0;
+    max-width: 1200px; margin: 0 auto;
+    position: relative;
+  }
+  .timeline::before {
+    content: '';
+    position: absolute;
+    top: 52px; left: 10%; right: 10%; height: 2px;
+    background: linear-gradient(90deg, var(--red), rgba(238,0,51,0.3));
+  }
+  .timeline-step {
+    display: flex; flex-direction: column;
+    align-items: center; text-align: center;
+    padding: 0 16px;
+    position: relative;
+  }
+  .step-bubble {
+    width: 64px; height: 64px;
+    background: var(--navy);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    margin-bottom: 24px;
+    font-size: 24px;
+    position: relative;
+    z-index: 2;
+    border: 3px solid var(--white);
+    box-shadow: 0 0 0 2px var(--red);
+    transition: all 300ms ease;
+  }
+  .timeline-step:hover .step-bubble {
+    background: var(--red);
+    transform: scale(1.1);
+  }
+  .step-num {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 11px; font-weight: 700;
+    color: var(--red);
+    letter-spacing: 1px;
+    margin-bottom: 10px;
+  }
+  .step-title {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 13px; font-weight: 700;
+    color: var(--navy);
+    line-height: 1.5;
+  }
+  .step-connector {
+    position: absolute; top: 52px; right: -12px;
+    width: 24px; height: 24px;
+    color: var(--red); font-size: 18px; font-weight: 700;
+    transform: translateY(-50%);
+    z-index: 3;
+  }
+
+  /* ======================== SEC 8 — BAN CHỈ ĐẠO ======================== */
+  #ban-chi-dao {
+    padding: 100px 80px;
+    background: var(--white);
+  }
+  .leadership-grid {
+    display: grid; grid-template-columns: 1fr 2fr;
+    gap: 40px;
+    max-width: 1100px; margin: 0 auto;
+    align-items: start;
+  }
+  .leader-card.main {
+    background: var(--navy);
+    border-radius: 4px;
+    padding: 40px 32px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .leader-card.main::after {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0; height: 4px;
+    background: var(--red);
+  }
+  .leader-avatar {
+    width: 80px; height: 80px;
+    border-radius: 50%;
+    background: rgba(238,0,51,0.1);
+    border: 2px solid rgba(238,0,51,0.3);
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 26px; font-weight: 800;
+    color: var(--red);
+    margin: 0 auto 20px;
+  }
+  .leader-badge {
+    display: inline-block;
+    background: rgba(238,0,51,0.1);
+    border: 1px solid rgba(238,0,51,0.25);
+    color: var(--red);
+    font-size: 10px; font-weight: 700;
+    padding: 4px 12px;
+    border-radius: 2px;
+    letter-spacing: 2px;
+    margin-bottom: 16px;
+  }
+  .leader-name {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 18px; font-weight: 800;
+    color: var(--white);
+    margin-bottom: 8px;
+  }
+  .leader-role {
+    font-size: 13px; color: rgba(255,255,255,0.55);
+    line-height: 1.6;
+  }
+  .members-grid {
+    display: grid; grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+  }
+  .member-card {
+    background: var(--gray-light);
+    border: 1px solid var(--gray-mid);
+    border-radius: 4px;
+    padding: 24px;
+    transition: all 300ms ease;
+  }
+  .member-card:hover {
+    border-color: var(--red);
+    transform: translateY(-2px);
+  }
+  .member-avatar {
+    width: 48px; height: 48px;
+    border-radius: 50%;
+    background: var(--navy);
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 16px; font-weight: 700;
+    color: var(--white);
+    margin-bottom: 16px;
+  }
+  .member-name {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 14px; font-weight: 700;
+    color: var(--navy);
+    margin-bottom: 6px;
+    line-height: 1.4;
+  }
+  .member-role { font-size: 12px; color: var(--gray-text); line-height: 1.6; }
+
+  /* ======================== SEC 9 — CĂN CỨ ======================== */
+  #can-cu {
+    padding: 100px 80px;
+    background: var(--navy);
+  }
+  #can-cu .section-title { color: var(--white); }
+  .docs-list {
+    display: flex; flex-direction: column; gap: 16px;
+    max-width: 860px; margin: 0 auto;
+  }
+  .doc-item {
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(255,255,255,0.07);
+    border-radius: 4px;
+    padding: 24px 28px;
+    display: flex; align-items: center; gap: 20px;
+    transition: all 300ms ease;
+  }
+  .doc-item:hover {
+    border-color: rgba(238,0,51,0.3);
+    transform: translateX(8px);
+    background: rgba(238,0,51,0.04);
+  }
+  .doc-icon-wrap {
+    width: 52px; height: 52px; flex-shrink: 0;
+    background: rgba(238,0,51,0.1);
+    border: 1px solid rgba(238,0,51,0.2);
+    border-radius: 4px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 24px;
+  }
+  .doc-content {}
+  .doc-num {
+    font-size: 11px; font-weight: 700;
+    color: var(--red);
+    letter-spacing: 1px; margin-bottom: 6px;
+  }
+  .doc-name {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 15px; font-weight: 700;
+    color: var(--white);
+    line-height: 1.4;
+  }
+  .doc-desc { font-size: 13px; color: rgba(255,255,255,0.45); margin-top: 4px; }
+
+  /* ======================== SEC 10 — FINAL CTA ======================== */
+  #final-cta {
+    padding: 120px 80px;
+    background: var(--red);
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  #final-cta::before {
+    content: '';
+    position: absolute; inset: 0;
+    background:
+      radial-gradient(ellipse at 30% 50%, rgba(0,0,0,0.15) 0%, transparent 60%),
+      radial-gradient(ellipse at 70% 50%, rgba(0,0,0,0.1) 0%, transparent 60%);
+  }
+  .final-cta-content { position: relative; z-index: 1; }
+  .final-heading {
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 900;
+    font-size: 48px;
+    color: var(--white);
+    margin-bottom: 16px;
+    letter-spacing: -1px;
+    line-height: 1.1;
+  }
+  .final-sub {
+    font-size: 18px;
+    color: rgba(255,255,255,0.85);
+    margin-bottom: 48px;
+    line-height: 1.7;
+  }
+  .final-ctas {
+    display: flex; gap: 20px; justify-content: center; flex-wrap: wrap;
+  }
+  .btn-white {
+    display: inline-flex; align-items: center; gap: 10px;
+    background: var(--white);
+    color: var(--red);
+    font-family: 'Montserrat', sans-serif;
+    font-size: 14px; font-weight: 800;
+    padding: 16px 36px;
+    border-radius: 2px;
+    text-decoration: none;
+    letter-spacing: 1px;
+    transition: all var(--transition);
+    border: 2px solid var(--white);
+  }
+  .btn-white:hover {
+    background: rgba(255,255,255,0.9);
+    transform: translateY(-2px);
+  }
+  .btn-outline-white {
+    display: inline-flex; align-items: center; gap: 10px;
+    background: transparent;
+    color: var(--white);
+    font-family: 'Montserrat', sans-serif;
+    font-size: 14px; font-weight: 800;
+    padding: 16px 36px;
+    border-radius: 2px;
+    text-decoration: none;
+    letter-spacing: 1px;
+    transition: all var(--transition);
+    border: 2px solid rgba(255,255,255,0.6);
+  }
+  .btn-outline-white:hover {
+    border-color: var(--white);
+    background: rgba(255,255,255,0.1);
+    transform: translateY(-2px);
+  }
+
+  /* ======================== FOOTER ======================== */
+  footer {
+    background: #060F1C;
+    padding: 48px 80px;
+    border-top: 1px solid rgba(238,0,51,0.2);
+  }
+  .footer-inner {
+    display: flex; align-items: center; justify-content: space-between;
+    flex-wrap: wrap; gap: 24px;
+    max-width: 1280px; margin: 0 auto;
+  }
+  .footer-logo {
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 800; font-size: 18px;
+    color: var(--white);
+  }
+  .footer-logo span { color: var(--red); }
+  .footer-meta { font-size: 12px; color: rgba(255,255,255,0.35); line-height: 2; }
+  .footer-meta strong { color: rgba(255,255,255,0.6); }
+  .footer-badge {
+    background: rgba(238,0,51,0.08);
+    border: 1px solid rgba(238,0,51,0.2);
+    color: var(--red);
+    font-size: 11px; font-weight: 700;
+    padding: 8px 16px;
+    border-radius: 2px;
+    letter-spacing: 1px;
+  }
+
+  /* ======================== ANIMATIONS ======================== */
+  @keyframes fadeInUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .animate-in {
+    opacity: 0;
+    animation: fadeInUp 0.6s ease forwards;
+  }
+  .delay-1 { animation-delay: 0.1s; }
+  .delay-2 { animation-delay: 0.2s; }
+  .delay-3 { animation-delay: 0.3s; }
+  .delay-4 { animation-delay: 0.4s; }
+
+  /* Responsive adjustments */
+  @media (max-width: 1024px) {
+    .hero-content, .solution-grid, .leadership-grid { grid-template-columns: 1fr; gap: 48px; }
+    .warning-cards, .unit-cards, .members-grid { grid-template-columns: 1fr; }
+    .metrics-grid { grid-template-columns: repeat(2, 1fr); }
+    .timeline { grid-template-columns: 1fr; }
+    .timeline::before { display: none; }
+    .plan-grid { grid-template-columns: 1fr; }
+    #hero, #tinh-huong, #giai-phap, #phuong-an, #luc-luong, #so-lieu, #quy-trinh, #ban-chi-dao, #can-cu, #final-cta { padding: 80px 32px; }
+    footer { padding: 40px 32px; }
+    nav { padding: 0 24px; }
+    .nav-links { display: none; }
+    .hero-heading { font-size: 36px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">VIETTEL <span>NETWORKS</span></div>
+  <ul class="nav-links">
+    <li><a href="#tinh-huong">Tình huống</a></li>
+    <li><a href="#phuong-an">Phương án</a></li>
+    <li><a href="#quy-trinh">Quy trình</a></li>
+    <li><a href="#ban-chi-dao">Ban chỉ đạo</a></li>
+    <li><a href="#final-cta">Kết quả</a></li>
+  </ul>
+  <div class="nav-badge">NỘI BỘ 2026</div>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-grid-overlay"></div>
+  <div class="hero-accent-line"></div>
+
+  <div class="hero-content">
+    <div class="hero-left animate-in">
+      <div class="hero-tag">DIỄN TẬP PCTT & UCTT — AN GIANG 2026</div>
+      <h1 class="hero-heading">
+        SẴN SÀNG<br>
+        ỨNG CỨU —<br>
+        <span class="accent">BẢO VỆ</span><br>
+        MẠNG LƯỚI
+      </h1>
+      <p class="hero-subheading">
+        Kế hoạch Diễn tập Phòng chống thiên tai & Ứng cứu thông tin tại địa bàn tỉnh An Giang năm 2026
+      </p>
+      <p class="hero-body">
+        Nâng cao kỹ năng, kinh nghiệm trong công tác khắc phục sự cố cơ điện và sự cố truyền dẫn, đảm bảo thông tin liên lạc xuyên suốt trong mọi tình huống.
+      </p>
+      <div class="hero-ctas">
+        <a href="#phuong-an" class="btn-primary">► XEM CHI TIẾT KẾ HOẠCH</a>
+        <a href="#can-cu" class="btn-secondary">↓ TẢI TÀI LIỆU DIỄN TẬP</a>
+      </div>
+    </div>
+
+    <div class="hero-right animate-in delay-2">
+      <div class="hero-visual">
+        <div class="hero-stats">
+          <div class="hero-stat">
+            <span class="hero-stat-num">420</span>
+            <span class="hero-stat-label">Vị trí trạm<br>được giám sát</span>
+          </div>
+          <div class="hero-stat">
+            <span class="hero-stat-num">05</span>
+            <span class="hero-stat-label">Bước quy trình<br>điều hành</span>
+          </div>
+          <div class="hero-stat">
+            <span class="hero-stat-num">03</span>
+            <span class="hero-stat-label">Tình huống<br>giả định</span>
+          </div>
+          <div class="hero-stat">
+            <span class="hero-stat-num">165M+</span>
+            <span class="hero-stat-label">VNĐ ngân sách<br>dự toán</span>
+          </div>
+          <div class="hero-stat hero-stat-wide">
+            <span class="hero-stat-num">8.597 lít</span>
+            <span class="hero-stat-label">Nhiên liệu dự trữ cho máy phát điện dự phòng</span>
+          </div>
+        </div>
+
+        <div class="hero-date-badge">
+          <div class="hero-date-icon">📅</div>
+          <div>
+            <div class="hero-date-text">THỜI GIAN THỰC HIỆN</div>
+            <div class="hero-date-val">09/04/2026 — 30/04/2026</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SEC 2 — TÌNH HUỐNG -->
+<section id="tinh-huong">
+  <div class="section-header">
+    <span class="section-eyebrow">KỊCH BẢN DIỄN TẬP</span>
+    <h2 class="section-title">3 TÌNH HUỐNG XẤU NHẤT<br><span class="accent">CÓ THỂ XẢY RA</span></h2>
+    <div class="divider-red"></div>
+  </div>
+
+  <div class="warning-cards">
+    <div class="warning-card">
+      <div class="wc-number">01</div>
+      <div class="wc-icon">⚡</div>
+      <h3 class="wc-title">MẤT ĐIỆN DIỆN RỘNG</h3>
+      <p class="wc-body">Giả lập sự cố mất điện lưới hoàn toàn trên địa bàn toàn tỉnh An Giang, ảnh hưởng đến toàn bộ hệ thống trạm BTS.</p>
+      <div class="wc-detail">🏗️ Ảnh hưởng 100% trong tổng số <strong>420 vị trí trạm</strong> trên địa bàn tỉnh</div>
+    </div>
+
+    <div class="warning-card">
+      <div class="wc-number">02</div>
+      <div class="wc-icon">🔧</div>
+      <h3 class="wc-title">SỰ CỐ TỔNG TRẠM</h3>
+      <p class="wc-body">Hỏng đồng thời 02 máy phát điện tại Tổng trạm tỉnh, làm mất nguồn điện dự phòng quan trọng nhất của hệ thống.</p>
+      <div class="wc-detail">🔴 Máy phát <strong>KGG8002 & KGG8003</strong> hỏng đồng thời tại Tổng trạm</div>
+    </div>
+
+    <div class="warning-card">
+      <div class="wc-number">03</div>
+      <div class="wc-icon">🔗</div>
+      <h3 class="wc-title">ĐỨT CÁP TRUYỀN DẪN</h3>
+      <p class="wc-body">Đứt các tuyến cáp quang liên tỉnh và liên huyện, làm gián đoạn kết nối truyền dẫn trên diện rộng toàn khu vực.</p>
+      <div class="wc-detail">📡 <strong>01 tuyến liên tỉnh</strong> + <strong>02 tuyến liên huyện</strong> bị đứt</div>
+    </div>
+  </div>
+
+  <div class="warning-footer">
+    <div class="warning-footer-icon">🎯</div>
+    <p class="warning-footer-text">"Mục tiêu là tìm ra các lỗi tiềm ẩn trên hệ thống để đề xuất biện pháp xử lý, ngăn ngừa phát sinh trong tương lai."</p>
+  </div>
+</section>
+
+<!-- SEC 3 — GIẢI PHÁP -->
+<section id="giai-phap">
+  <div class="solution-grid">
+    <div class="solution-visual">
+      <div class="solution-before-after" style="position:relative;">
+        <div class="ba-card before">
+          <span class="ba-icon">🔴</span>
+          <div class="ba-label">MẤT KẾT NỐI</div>
+          <p class="ba-text">Sự cố xảy ra — trạm mất điện, cáp đứt, hệ thống ngừng hoạt động</p>
+        </div>
+        <div class="ba-arrow">→</div>
+        <div class="ba-card after">
+          <span class="ba-icon">🟢</span>
+          <div class="ba-label">KHÔI PHỤC</div>
+          <p class="ba-text">Lực lượng UCTT can thiệp — dịch vụ khách hàng được đảm bảo toàn vẹn</p>
+        </div>
+      </div>
+
+      <div style="margin-top:24px; padding:24px; background:var(--white); border-radius:4px; border:1px solid var(--gray-mid);">
+        <div style="font-family:'Montserrat',sans-serif; font-size:13px; font-weight:700; color:var(--navy); margin-bottom:16px; letter-spacing:0.5px;">CHỈ TIÊU ĐẢM BẢO</div>
+        <div style="display:flex; flex-direction:column; gap:10px;">
+          <div style="display:flex; justify-content:space-between; align-items:center; font-size:13px;">
+            <span style="color:var(--gray-text);">Thời gian phản ứng</span>
+            <span style="font-weight:700; color:var(--red);">Nhanh nhất</span>
+          </div>
+          <div style="background:var(--gray-light); border-radius:2px; height:6px; overflow:hidden;">
+            <div style="width:90%; height:100%; background:var(--red); border-radius:2px;"></div>
+          </div>
+          <div style="display:flex; justify-content:space-between; align-items:center; font-size:13px;">
+            <span style="color:var(--gray-text);">An toàn nhân sự & thiết bị</span>
+            <span style="font-weight:700; color:var(--red);">Tuyệt đối</span>
+          </div>
+          <div style="background:var(--gray-light); border-radius:2px; height:6px; overflow:hidden;">
+            <div style="width:100%; height:100%; background:var(--red); border-radius:2px;"></div>
+          </div>
+          <div style="display:flex; justify-content:space-between; align-items:center; font-size:13px;">
+            <span style="color:var(--gray-text);">Ảnh hưởng dịch vụ khách hàng</span>
+            <span style="font-weight:700; color:green;">Tối thiểu</span>
+          </div>
+          <div style="background:var(--gray-light); border-radius:2px; height:6px; overflow:hidden;">
+            <div style="width:10%; height:100%; background:green; border-radius:2px;"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="solution-content">
+      <div style="margin-bottom:8px; font-size:11px; font-weight:700; color:var(--red); letter-spacing:3px;">CAM KẾT THỰC HIỆN</div>
+      <h2 class="solution-title">HÀNH ĐỘNG NHANH CHÓNG —<br><span class="accent">ĐẢM BẢO AN TOÀN</span></h2>
+      <ul class="solution-bullets">
+        <li>
+          <span class="bullet-icon">🛡️</span>
+          <div>Đảm bảo không ảnh hưởng đến <strong>dịch vụ khách hàng</strong> và hình ảnh thương hiệu Viettel trên địa bàn</div>
+        </li>
+        <li>
+          <span class="bullet-icon">📋</span>
+          <div>Tuân thủ đầy đủ các <strong>quy trình, quy định</strong> khi tác động vào hệ thống mạng lưới</div>
+        </li>
+        <li>
+          <span class="bullet-icon">⛑️</span>
+          <div>Đảm bảo <strong>an toàn tuyệt đối</strong> về người và thiết bị trong suốt quá trình diễn tập</div>
+        </li>
+        <li>
+          <span class="bullet-icon">📡</span>
+          <div>Hạn chế tối đa việc <strong>gián đoạn thông tin liên lạc</strong> trên toàn địa bàn tỉnh An Giang</div>
+        </li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- SEC 4 — PHƯƠNG ÁN -->
+<section id="phuong-an">
+  <div class="section-header">
+    <span class="section-eyebrow">NỘI DUNG THỰC THI</span>
+    <h2 class="section-title">PHƯƠNG ÁN <span class="accent">XỬ LÝ SỰ CỐ</span></h2>
+    <p class="section-desc">Bốn nhóm giải pháp kỹ thuật được triển khai đồng thời nhằm đảm bảo khôi phục hệ thống trong thời gian ngắn nhất</p>
+    <div class="divider-red"></div>
+  </div>
+
+  <div class="plan-grid">
+    <div class="plan-card">
+      <div class="plan-icon">⚙️</div>
+      <h3 class="plan-title">VẬN HÀNH MÁY PHÁT ĐIỆN</h3>
+      <p class="plan-body">Điều hành 02 nhóm lực lượng đồng thời: nhóm ngoại tỉnh giám sát trực tuyến (online) và nhóm nội tỉnh triển khai hiện trường vận hành máy phát điện dự phòng.</p>
+      <span class="plan-tag">NHÓM KỸ THUẬT CƠ ĐIỆN</span>
+    </div>
+
+    <div class="plan-card">
+      <div class="plan-icon">🔋</div>
+      <h3 class="plan-title">GIẢM TẢI THIẾT BỊ</h3>
+      <p class="plan-body">Tắt giảm tải thiết bị tại Tổng trạm để tăng thời gian dự phòng ắc quy và kiểm soát nhiệt độ. Ưu tiên bảo vệ các thiết bị cốt lõi của hệ thống.</p>
+      <span class="plan-tag">QUẢN LÝ NĂNG LƯỢNG</span>
+    </div>
+
+    <div class="plan-card">
+      <div class="plan-icon">🔩</div>
+      <h3 class="plan-title">HÀN NỐI CÁP QUANG</h3>
+      <p class="plan-body">Điều hành lực lượng UCTT đến hiện trường đo kiểm, xác định vị trí đứt chính xác và tiến hành xử lý hàn nối tuyến cáp bị đứt theo quy trình kỹ thuật.</p>
+      <span class="plan-tag">ĐỘI TRUYỀN DẪN UCTT</span>
+    </div>
+
+    <div class="plan-card">
+      <div class="plan-icon">🗺️</div>
+      <h3 class="plan-title">CÁP SỢI DỰ PHÒNG</h3>
+      <p class="plan-body">Phối hợp bộ phận truyền dẫn rà soát toàn bộ hạ tầng, lên phương án kích hoạt sợi dự phòng cho các đoạn tuyến có nguy cơ cao, đảm bảo liên lạc liên tục.</p>
+      <span class="plan-tag">PHÒNG TRUYỀN DẪN</span>
+    </div>
+  </div>
+</section>
+
+<!-- SEC 5 — LỰC LƯỢNG -->
+<section id="luc-luong">
+  <div class="section-header">
+    <span class="section-eyebrow" style="color:rgba(238,0,51,0.8);">PHỐI HỢP LIÊN ĐƠN VỊ</span>
+    <h2 class="section-title" style="color:var(--white);">SỰ PHỐI HỢP CỦA <span class="accent">CÁC ĐƠN VỊ</span></h2>
+    <div class="divider-red"></div>
+  </div>
+
+  <div class="unit-cards">
+    <div class="unit-card">
+      <span class="unit-icon">🏢</span>
+      <div class="unit-name">Viettel An Giang &<br>CNCT An Giang</div>
+      <div class="unit-role">Đơn vị chủ lực địa bàn</div>
+    </div>
+    <div class="unit-card">
+      <span class="unit-icon">⚡</span>
+      <div class="unit-name">P.Cơ điện —<br>TTKTKV3</div>
+      <div class="unit-role">Phụ trách máy phát điện & nguồn</div>
+    </div>
+    <div class="unit-card">
+      <span class="unit-icon">📡</span>
+      <div class="unit-name">P.Truyền dẫn —<br>TTKTKV3</div>
+      <div class="unit-role">Xử lý sự cố cáp & truyền dẫn</div>
+    </div>
+    <div class="unit-card">
+      <span class="unit-icon">🖥️</span>
+      <div class="unit-name">P.Điều hành mạng lưới<br>P.DHML — Z78_3</div>
+      <div class="unit-role">Giám sát & điều phối tổng thể</div>
+    </div>
+    <div class="unit-card">
+      <span class="unit-icon">🔍</span>
+      <div class="unit-name">P.KSVHKT —<br>TTKTKV3</div>
+      <div class="unit-role">Kiểm soát vận hành kỹ thuật</div>
+    </div>
+    <div class="unit-card">
+      <span class="unit-icon">🚨</span>
+      <div class="unit-name">Lực lượng UCTT<br>Khu vực KV3</div>
+      <div class="unit-role">Ứng cứu sự cố trực tiếp</div>
+    </div>
+  </div>
+
+  <div class="luc-luong-quote">
+    <span class="quote-mark">"</span>
+    <p class="quote-text">"Đánh giá, rèn luyện <span class="highlight">thuần thục thao tác</span> và phối hợp xử lý giữa các đơn vị — sẵn sàng ứng phó mọi tình huống trong thực tế."</p>
+  </div>
+</section>
+
+<!-- SEC 6 — SỐ LIỆU -->
+<section id="so-lieu">
+  <div class="section-header">
+    <span class="section-eyebrow">NGUỒN LỰC ĐẢM BẢO</span>
+    <h2 class="section-title">CHỈ TIÊU & <span class="accent">NGUỒN LỰC</span></h2>
+    <div class="divider-red"></div>
+  </div>
+
+  <div class="metrics-grid">
+    <div class="metric-card">
+      <div class="metric-card-bg"></div>
+      <span class="metric-icon">📅</span>
+      <span class="metric-num">22</span>
+      <span class="metric-unit">NGÀY THỰC HIỆN</span>
+      <span class="metric-label">09/04/2026 — 30/04/2026</span>
+    </div>
+
+    <div class="metric-card">
+      <div class="metric-card-bg"></div>
+      <span class="metric-icon">💰</span>
+      <span class="metric-num">165.3M</span>
+      <span class="metric-unit">VNĐ DỰ TOÁN</span>
+      <span class="metric-label">Ngân sách kế hoạch PCTT</span>
+    </div>
+
+    <div class="metric-card">
+      <div class="metric-card-bg"></div>
+      <span class="metric-icon">⛽</span>
+      <span class="metric-num">8.597</span>
+      <span class="metric-unit">LÍT XĂNG DẦU</span>
+      <span class="metric-label">Nhiên liệu chạy máy phát dự phòng</span>
+    </div>
+  </div>
+</section>
+
+<!-- SEC 7 — QUY TRÌNH -->
+<section id="quy-trinh">
+  <div class="section-header">
+    <span class="section-eyebrow">5 BƯỚC THỰC HIỆN</span>
+    <h2 class="section-title">QUY TRÌNH <span class="accent">ĐIỀU HÀNH</span> DIỄN TẬP</h2>
+    <div class="divider-red"></div>
+  </div>
+
+  <div class="timeline">
+    <div class="timeline-step">
+      <div class="step-bubble">📢</div>
+      <div class="step-num">BƯỚC 01</div>
+      <div class="step-title">Z78_3 chủ trì phát lệnh diễn tập</div>
+    </div>
+    <div class="timeline-step">
+      <div class="step-bubble">⚡</div>
+      <div class="step-num">BƯỚC 02</div>
+      <div class="step-title">Giả lập sự cố theo kịch bản định sẵn</div>
+    </div>
+    <div class="timeline-step">
+      <div class="step-bubble">🚀</div>
+      <div class="step-num">BƯỚC 03</div>
+      <div class="step-title">Điều hành lực lượng UCTT triển khai</div>
+    </div>
+    <div class="timeline-step">
+      <div class="step-bubble">🔌</div>
+      <div class="step-num">BƯỚC 04</div>
+      <div class="step-title">Liên hệ điện lực cấp điện sớm</div>
+    </div>
+    <div class="timeline-step">
+      <div class="step-bubble">✅</div>
+      <div class="step-num">BƯỚC 05</div>
+      <div class="step-title">Khôi phục hiện trạng trạm & tuyến cáp</div>
+    </div>
+  </div>
+</section>
+
+<!-- SEC 8 — BAN CHỈ ĐẠO -->
+<section id="ban-chi-dao">
+  <div class="section-header">
+    <span class="section-eyebrow">THÀNH PHẦN NHÂN SỰ</span>
+    <h2 class="section-title">THÀNH PHẦN <span class="accent">KIỂM TRA & ĐIỀU HÀNH</span></h2>
+    <div class="divider-red"></div>
+  </div>
+
+  <div class="leadership-grid">
+    <div>
+      <div class="leader-card main">
+        <div class="leader-avatar">NQ</div>
+        <div class="leader-badge">CHỈ ĐẠO CHUNG</div>
+        <div class="leader-name">Đ/c Nguyễn Thanh Quang</div>
+        <div class="leader-role">Giám đốc<br>Trung tâm Kỹ thuật Khu vực 3<br>(TTKTKV3)</div>
+      </div>
+    </div>
+
+    <div class="members-grid">
+      <div class="member-card">
+        <div class="member-avatar">NQ</div>
+        <div class="member-name">Đ/c Nguyễn Thành Quân</div>
+        <div class="member-role">Phó Giám đốc TTVHKT — Thành viên Ban điều hành diễn tập</div>
+      </div>
+      <div class="member-card">
+        <div class="member-avatar">PD</div>
+        <div class="member-name">Đ/c Phạm Quốc Dũng</div>
+        <div class="member-role">Trưởng phòng Cơ điện — TTKTKV3 — Điều hành nhóm MPĐ</div>
+      </div>
+      <div class="member-card">
+        <div class="member-avatar">NL</div>
+        <div class="member-name">Đ/c Nguyễn Thanh Long</div>
+        <div class="member-role">Trưởng phòng Truyền dẫn — TTKTKV3 — Điều hành nhóm cáp</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SEC 9 — CĂN CỨ PHÁP LÝ -->
+<section id="can-cu">
+  <div class="section-header">
+    <span class="section-eyebrow" style="color:rgba(238,0,51,0.8);">CĂN CỨ THỰC HIỆN</span>
+    <h2 class="section-title" style="color:var(--white);">TÀI LIỆU <span class="accent">CĂN CỨ</span> THỰC HIỆN</h2>
+    <div class="divider-red"></div>
+  </div>
+
+  <div class="docs-list">
+    <div class="doc-item">
+      <div class="doc-icon-wrap">📄</div>
+      <div class="doc-content">
+        <div class="doc-num">VĂN BẢN SỐ 14112/QĐ-CNVTQĐ</div>
+        <div class="doc-name">Quy chế Phòng chống thiên tai Viettel</div>
+        <div class="doc-desc">Căn cứ pháp lý cơ sở cho toàn bộ hoạt động PCTT trong hệ thống Viettel</div>
+      </div>
+    </div>
+
+    <div class="doc-item">
+      <div class="doc-icon-wrap">📋</div>
+      <div class="doc-content">
+        <div class="doc-num">KẾ HOẠCH SỐ 1687/KH-PCTT&TKCN — NGÀY 11/02/2026</div>
+        <div class="doc-name">Kế hoạch PCTT số 1687 năm 2026</div>
+        <div class="doc-desc">Kế hoạch phòng chống thiên tai và tìm kiếm cứu nạn cấp tỉnh An Giang năm 2026</div>
+      </div>
+    </div>
+
+    <div class="doc-item">
+      <div class="doc-icon-wrap">🗂️</div>
+      <div class="doc-content">
+        <div class="doc-num">TÀI LIỆU NỘI BỘ — TTKTKV3</div>
+        <div class="doc-name">Chức năng Nhiệm vụ P.KSVHKT — TTKTKV3</div>
+        <div class="doc-desc">Quy định về chức năng, nhiệm vụ và thẩm quyền của Phòng Kiểm soát vận hành kỹ thuật</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SEC 10 — FINAL CTA -->
+<section id="final-cta">
+  <div class="final-cta-content">
+    <h2 class="final-heading">RÚT KINH NGHIỆM &<br>HOÀN THIỆN PHƯƠNG ÁN</h2>
+    <p class="final-sub">Sẵn sàng nhân rộng phương án UCTT toàn khu vực KV3 —<br>Nâng cao năng lực ứng phó sự cố cho toàn hệ thống Viettel</p>
+    <div class="final-ctas">
+      <a href="#" class="btn-white">📊 GỬI BÁO CÁO KẾT QUẢ</a>
+      <a href="#" class="btn-outline-white">🗣️ TỔ CHỨC HỌP RÚT KINH NGHIỆM</a>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <div>
+      <div class="footer-logo">VIETTEL <span>NETWORKS</span></div>
+      <div style="font-family:'Montserrat',sans-serif; font-size:12px; color:rgba(255,255,255,0.35); margin-top:4px; letter-spacing:1px;">TRUNG TÂM KỸ THUẬT KHU VỰC 3</div>
+    </div>
+    <div class="footer-meta">
+      <div><strong>Đơn vị:</strong> Phòng KSVHKT — TTKTKV3</div>
+      <div><strong>Khu vực:</strong> An Giang & KV3</div>
+      <div><strong>Năm:</strong> 2026</div>
+    </div>
+    <div class="footer-badge">TÀI LIỆU NỘI BỘ</div>
+  </div>
+</footer>
+
+<script>
+  // Smooth scroll for nav links
+  document.querySelectorAll('a[href^="#"]').forEach(a => {
+    a.addEventListener('click', e => {
+      e.preventDefault();
+      const target = document.querySelector(a.getAttribute('href'));
+      if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+  });
+
+  // Intersection observer for scroll animations
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.style.opacity = '1';
+        entry.target.style.transform = 'translateY(0)';
+      }
+    });
+  }, { threshold: 0.1 });
+
+  document.querySelectorAll('.warning-card, .plan-card, .unit-card, .metric-card, .member-card, .doc-item, .timeline-step').forEach(el => {
+    el.style.opacity = '0';
+    el.style.transform = 'translateY(20px)';
+    el.style.transition = 'opacity 0.5s ease, transform 0.5s ease';
+    observer.observe(el);
+  });
+</script>
+</body>
+</html>
